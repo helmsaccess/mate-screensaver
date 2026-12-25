@@ -475,6 +475,7 @@ static void
 capslock_update (GSLockPlug *plug,
                  gboolean    is_on)
 {
+	gboolean was_on = plug->priv->caps_lock_on;
 
 	plug->priv->caps_lock_on = is_on;
 
@@ -485,8 +486,13 @@ capslock_update (GSLockPlug *plug,
 
 	if (is_on)
 	{
-		gtk_label_set_text (GTK_LABEL (plug->priv->auth_capslock_label),
-		                    _("You have the Caps Lock key on."));
+		const char *warning = _("You have the Caps Lock key on.");
+
+		gtk_label_set_text (GTK_LABEL (plug->priv->auth_capslock_label), warning);
+		if (! was_on)
+		{
+			announce (plug->priv->auth_capslock_label, warning, FALSE);
+		}
 	}
 	else
 	{
