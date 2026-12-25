@@ -280,6 +280,22 @@ do_user_switch (GSLockPlug *plug)
 
 }
 
+/* Ask assistive technologies to present a message that is not tied to a
+ * focus change, such as an authentication failure. */
+static void
+announce (GtkWidget  *widget,
+          const char *text,
+          gboolean    assertive)
+{
+#if ATK_CHECK_VERSION (2, 50, 0)
+	if (text != NULL && text[0] != '\0')
+	{
+		g_signal_emit_by_name (gtk_widget_get_accessible (widget), "notification", text,
+		                       assertive ? ATK_LIVE_ASSERTIVE : ATK_LIVE_POLITE);
+	}
+#endif
+}
+
 static void
 set_status_text (GSLockPlug *plug,
                  const char *text)
@@ -287,6 +303,7 @@ set_status_text (GSLockPlug *plug,
 	if (plug->priv->auth_message_label != NULL)
 	{
 		gtk_label_set_text (GTK_LABEL (plug->priv->auth_message_label), text);
+		announce (plug->priv->auth_message_label, text, TRUE);
 	}
 }
 
