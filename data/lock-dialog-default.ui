@@ -339,6 +339,7 @@
                     <property name="halign">start</property>
                     <property name="label" translatable="yes">&lt;b&gt;Leave a message for %R:&lt;/b&gt;</property>
                     <property name="use-markup">True</property>
+                    <property name="mnemonic-widget">note-text-view</property>
                   </object>
                   <packing>
                     <property name="expand">False</property>
