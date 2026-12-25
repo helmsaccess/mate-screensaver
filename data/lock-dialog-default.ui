@@ -149,6 +149,7 @@
                           <object class="GtkLabel" id="auth-prompt-label">
                             <property name="can-focus">False</property>
                             <property name="halign">start</property>
+                            <property name="mnemonic-widget">auth-prompt-entry</property>
                           </object>
                           <packing>
                             <property name="expand">False</property>
