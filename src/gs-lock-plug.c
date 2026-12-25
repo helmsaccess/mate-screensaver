@@ -1316,6 +1316,10 @@ take_note (GtkButton  *button,
 
 	page = gtk_notebook_page_num (GTK_NOTEBOOK (plug->priv->notebook), plug->priv->note_tab);
 	gtk_notebook_set_current_page (GTK_NOTEBOOK (plug->priv->notebook), page);
+	if (plug->priv->note_text_view != NULL)
+	{
+		gtk_widget_grab_focus (plug->priv->note_text_view);
+	}
 	/* this counts as activity so restart the timer */
 	restart_cancel_timeout (plug);
 }
