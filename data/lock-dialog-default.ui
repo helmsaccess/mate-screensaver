@@ -357,6 +357,7 @@
                         <property name="visible">True</property>
                         <property name="can-focus">True</property>
                         <property name="wrap-mode">word</property>
+                        <property name="accepts-tab">False</property>
                       </object>
                     </child>
                   </object>
